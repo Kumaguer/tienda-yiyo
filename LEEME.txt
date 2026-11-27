@@ -1,0 +1,65 @@
+TIENDA YIYO — VERSIÓN 2 — SIN INICIO DE SESIÓN
+
+NOVEDADES
+La aplicación abre directamente en el menú con todas las funciones disponibles.
+No solicita usuario ni contraseña; se retiraron las opciones de contraseña y sesión.
+Al crear un cliente nuevo, puedes marcar Añadir deuda inicial (opcional).
+Introduce un monto positivo sin puntos de miles: 25000 o 25000,50.
+Al confirmar, cliente y cargo inicial se guardan juntos. La deuda aparece en el
+historial con fecha de hoy y descripción Deuda inicial. Si no marcas la opción,
+el cliente se crea con saldo cero. Las deudas posteriores se registran como cargos.
+
+ACTUALIZAR SIN PERDER DATOS
+1. Cierra la aplicación en todos los equipos.
+2. Conserva una copia de tu carpeta actual como respaldo.
+3. Si usas Actualizacion_Yiyo_v2.zip, extrae su contenido y copia la carpeta
+   codigo y LEEME.txt dentro de tu carpeta actual Tienda Yiyo. Reemplaza los
+   archivos de código cuando Windows lo solicite. No cambies la carpeta datos.
+4. Abre el mismo Tienda Yiyo.exe que ya tenías. El lanzador y el entorno no cambian.
+
+INSTALACIÓN PORTÁTIL COMPLETA
+Extrae todo Tienda_Yiyo_Windows_v2.zip y conserva la carpeta completa.
+Abre Tienda Yiyo.exe. No requiere instalar Python ni una base de datos aparte.
+Para trasladar datos de la versión anterior a esta nueva carpeta, cierra ambas
+aplicaciones y copia tu carpeta datos anterior junto al nuevo ejecutable ANTES
+ de abrirlo. No abras el ejecutable desde el ZIP ni muevas solo el .exe.
+Compatible con Windows 10/11 de 64 bits. Comprobar en el equipo de presentación.
+
+FUNCIONAMIENTO
+Gestionar fiadores: crear, consultar, modificar, inactivar y reactivar clientes.
+Registrar cargo: deuda nueva a un cliente activo, con confirmación del monto.
+Registrar abono: pago parcial o total, incluso para clientes inactivos con deuda.
+Consultar saldo: totales e historial. Se excluyen los movimientos anulados.
+Deshacer último movimiento: anula el último registro vigente de ese cliente
+ y abre el formulario para corregirlo. Cancelar el formulario conserva la anulación.
+El límite de $100.000 genera una advertencia informativa, no bloquea el cargo.
+La opción de deuda inicial aparece solo al crear un cliente nuevo.
+
+DATOS Y COMPATIBILIDAD
+Los cambios se guardan al confirmar en datos/yiyo.sqlite3.
+Esta versión abre bases y respaldos de la anterior sin contraseña, incluso si
+se había cambiado la contraseña. Se conservan clientes, movimientos e historial.
+La tabla usuario se conserva internamente para mantener referencias de registros
+anteriores; no representa inicios de sesión en esta versión. Los nuevos movimientos
+se asocian a un operador interno, sin distinguir qué persona usa el equipo.
+La versión completa distribuida no contiene tus datos actuales: en ausencia de
+una base, genera cuatro clientes ficticios de demostración.
+
+RESPALDOS Y ONEDRIVE
+Al cerrar, los cambios pendientes de respaldo generan una copia local.
+Se conservan las últimas 30 copias automáticas. Puedes crear copias manuales,
+elegir una carpeta externa o restaurar un respaldo. Antes de restaurar se conserva
+una copia del estado actual en respaldos_previos. Después se vuelve al menú.
+Para OneDrive: cierra la aplicación, transfiere la carpeta completa y espera a
+que termine la sincronización. Trabaja en un solo equipo a la vez, en una carpeta
+local. El ZIP descargado no se actualiza automáticamente con tus movimientos.
+
+IMPLEMENTACIÓN
+Python 3.12, Tkinter/ttk y SQLite. Lanzador de Windows en C#.
+Dinero almacenado en centavos enteros. Saldo calculado, no duplicado.
+Cliente y deuda inicial se guardan en una transacción: si falla, no se guarda
+solo una parte. La base anterior no requiere cambios de estructura.
+Código y pruebas en codigo. Ejecutar pruebas desde esa carpeta:
+../runtime/python.exe -m unittest test_core test_ui -v
+El documento Word anterior describe el inicio de sesión de la primera versión;
+esta versión 2 reemplaza ese funcionamiento por acceso directo.
